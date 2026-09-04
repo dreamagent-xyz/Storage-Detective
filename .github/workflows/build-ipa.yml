@@ -1,4 +1,4 @@
-name: Build iOS IPA
+name: Build iOS IPA & Create Release
 
 on:
   push:
@@ -6,6 +6,9 @@ on:
   pull_request:
     branches: [ main ]
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -50,3 +53,25 @@ jobs:
           name: StorageDetective-v1.0.0-IPA
           path: build/StorageDetective.ipa
           retention-days: 14
+
+      - name: Create or Update GitHub Release
+        uses: softprops/action-gh-release@v2
+        if: github.ref == 'refs/heads/main'
+        with:
+          tag_name: v1.0.0
+          name: "Storage Detective v1.0.0 — Production IPA Release"
+          body: |
+            ## 🔍 Storage Detective v1.0.0 Production Release
+
+            Find what's actually taking your space on iOS.
+
+            ### Included in this Release:
+            - **`StorageDetective.ipa`**: Production native iOS 17+ IPA package ready for sideloading (AltStore, Sideloadly, TrollStore).
+            - **PhotoKit Zero-RAM Inspection**: Scan photos, large videos (>100MB, >500MB, >1GB), and screenshots.
+            - **Perceptual Duplicate Detection**: 64-bit dHash fingerprinting with Hamming distance clustering.
+            - **Security-Scoped Folder Scanner**: User-authorized folder and file analysis.
+            - **Safe Cleanup Center**: Two-step verification with native PhotoKit confirmation.
+            - **100% Offline & Privacy-First**: Zero cloud uploads, zero telemetry.
+          files: build/StorageDetective.ipa
+          draft: false
+          prerelease: false
