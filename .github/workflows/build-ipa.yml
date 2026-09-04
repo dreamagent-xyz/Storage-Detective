@@ -1,0 +1,50 @@
+name: Build iOS IPA
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build & Package IPA
+    runs-on: macos-14
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Select Xcode Version
+        run: |
+          sudo xcode-select -s /Applications/Xcode_15.4.app || sudo xcode-select -s /Applications/Xcode.app
+          xcodebuild -version
+
+      - name: Build and Archive
+        run: |
+          xcodebuild archive \
+            -project StorageDetective.xcodeproj \
+            -scheme StorageDetective \
+            -configuration Release \
+            -destination "generic/platform=iOS" \
+            -archivePath build/StorageDetective.xcarchive \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            PROVISIONING_PROFILE_SPECIFIER=""
+
+      - name: Package IPA
+        run: |
+          mkdir -p build/Payload
+          cp -r build/StorageDetective.xcarchive/Products/Applications/StorageDetective.app build/Payload/
+          cd build
+          zip -r -9 StorageDetective.ipa Payload
+          ls -lh StorageDetective.ipa
+
+      - name: Upload IPA Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: StorageDetective-v1.0.0-IPA
+          path: build/StorageDetective.ipa
+          retention-days: 14
