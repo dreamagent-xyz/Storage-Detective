@@ -94,19 +94,19 @@ public final class AppEnvironment: ObservableObject {
         statusMessage = "Reading photo library metadata..."
         analysisProgress = 0.1
 
-        var items = await photoLibraryService.fetchPhotoAssets { [weak self] current, total in
+        var items = await photoLibraryService.fetchPhotoAssets { current, total in
             Task { @MainActor in
-                self?.analysisProgress = 0.1 + (Double(current) / Double(max(1, total))) * 0.4
-                self?.statusMessage = "Analyzing asset \(current) of \(total)..."
+                AppEnvironment.shared.analysisProgress = 0.1 + (Double(current) / Double(max(1, total))) * 0.4
+                AppEnvironment.shared.statusMessage = "Analyzing asset \(current) of \(total)..."
             }
         }
 
         if computeHashes {
             statusMessage = "Detecting duplicate images..."
-            items = await photoLibraryService.generatePerceptualHashes(for: items, maxCount: 400) { [weak self] current, total in
+            items = await photoLibraryService.generatePerceptualHashes(for: items, maxCount: 400) { current, total in
                 Task { @MainActor in
-                    self?.analysisProgress = 0.5 + (Double(current) / Double(max(1, total))) * 0.4
-                    self?.statusMessage = "Fingerprinting image \(current) of \(total)..."
+                    AppEnvironment.shared.analysisProgress = 0.5 + (Double(current) / Double(max(1, total))) * 0.4
+                    AppEnvironment.shared.statusMessage = "Fingerprinting image \(current) of \(total)..."
                 }
             }
 
@@ -126,9 +126,9 @@ public final class AppEnvironment: ObservableObject {
         statusMessage = "Analyzing selected files: \(url.lastPathComponent)..."
         analysisProgress = 0.2
 
-        let newItems = await documentAnalysisService.analyzeAuthorizedURL(url) { [weak self] count, filename in
+        let newItems = await documentAnalysisService.analyzeAuthorizedURL(url) { count, filename in
             Task { @MainActor in
-                self?.statusMessage = "Scanning file #\(count): \(filename)"
+                AppEnvironment.shared.statusMessage = "Scanning file #\(count): \(filename)"
             }
         }
 

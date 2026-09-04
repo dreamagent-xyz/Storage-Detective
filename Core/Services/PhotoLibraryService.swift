@@ -86,15 +86,9 @@ public actor PhotoLibraryService {
             default: mediaType = .unknown
             }
 
-            let isScreenshot = asset.mediaSubtypes.contains(.photoScreenshot)
-            let isScreenRecording: Bool
-            if #available(iOS 15.0, *) {
-                isScreenRecording = asset.mediaSubtypes.contains(.videoScreenRecording)
-            } else {
-                isScreenRecording = false
-            }
-
             let filename = asset.value(forKey: "filename") as? String ?? "Asset_\(i)"
+            let isScreenshot = asset.mediaSubtypes.contains(.photoScreenshot)
+            let isScreenRecording = filename.lowercased().contains("screenrecording") || filename.lowercased().contains("rpreplay")
 
             // Query resource size without loading pixel buffer into memory
             let resources = PHAssetResource.assetResources(for: asset)

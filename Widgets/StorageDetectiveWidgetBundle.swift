@@ -8,7 +8,6 @@
 import WidgetKit
 import SwiftUI
 
-@main
 struct StorageDetectiveWidgetBundle: WidgetBundle {
     var body: some Widget {
         StorageDetectiveWidget()
