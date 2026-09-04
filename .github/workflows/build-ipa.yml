@@ -37,7 +37,9 @@ jobs:
       - name: Package IPA
         run: |
           mkdir -p build/Payload
-          cp -r build/StorageDetective.xcarchive/Products/Applications/StorageDetective.app build/Payload/
+          APP_PATH=$(find build/StorageDetective.xcarchive -name "*.app" -type d | head -n 1)
+          echo "Found application at: $APP_PATH"
+          cp -r "$APP_PATH" build/Payload/
           cd build
           zip -r -9 StorageDetective.ipa Payload
           ls -lh StorageDetective.ipa
