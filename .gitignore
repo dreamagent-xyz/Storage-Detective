@@ -1,0 +1,34 @@
+# Xcode
+#
+# gitignore template for Xcode programs
+# website: https://www.toptal.com/developers/gitignore/api/xcode
+
+.DS_Store
+*/build/*
+build/
+*.moved-aside
+*.xcuserstate
+*.xcscmblueprint
+DerivedData/
+.build/
+
+## User-specific metadata
+*.xcuserdatad
+*.xcworkspace/xcuserdata/
+*.xcodeproj/xcuserdata/
+
+## App packaging
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+## Fastlane
+fastlane/report.xml
+fastlane/Preview.html
+fastlane/screenshots
+fastlane/test_output
+
+## Swift Package Manager
+Packages
+.build/
+.swiftpm/xcode/
