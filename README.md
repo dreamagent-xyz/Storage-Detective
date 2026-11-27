@@ -8,7 +8,7 @@
 
 **A professional, production-quality, native iOS 17+ storage diagnostic utility and safe cleanup assistant built with SwiftUI, SwiftData, PhotoKit, and WidgetKit.**
 
-[![Release](https://img.shields.io/badge/Release-v1.0.0-007AFF.svg?style=for-the-badge&logo=apple)](https://github.com/vikrant-project/Storage-Detective/releases)
+[![Release](https://img.shields.io/badge/Release-v1.0.0-007AFF.svg?style=for-the-badge&logo=apple)](https://github.com/dreamagent-xyz/Storage-Detective/releases)
 [![iOS Target](https://img.shields.io/badge/iOS-17.0%2B-5856D6.svg?style=for-the-badge&logo=apple)](https://developer.apple.com/ios/)
 [![Swift](https://img.shields.io/badge/Swift-5.9%20%7C%206.0-F05138.svg?style=for-the-badge&logo=swift)](https://swift.org)
 [![Privacy First](https://img.shields.io/badge/Privacy-100%25%20Offline-34C759.svg?style=for-the-badge&logo=icloud)](PRIVACY.md)
@@ -16,7 +16,7 @@
 [![Zero Telemetry](https://img.shields.io/badge/Telemetry-Zero-black.svg?style=for-the-badge&logo=ghostery)](PRIVACY.md)
 
 <p align="center">
-  <a href="https://github.com/vikrant-project/Storage-Detective/releases/download/v1.0.0/StorageDetective.ipa">
+  <a href="https://github.com/dreamagent-xyz/Storage-Detective/releases/download/v1.0.0/StorageDetective.ipa">
     <img src="https://img.shields.io/badge/Direct_Download-StorageDetective.ipa-007AFF?style=for-the-badge&logo=apple&logoColor=white" alt="Download IPA" height="42" />
   </a>
 </p>
@@ -51,7 +51,7 @@
   "description": "Production-grade native iOS storage analyzer and safe cleanup assistant. Uses public Apple APIs, PhotoKit zero-RAM inspection, local 64-bit dHash perceptual photo duplicate detection, and security-scoped folder scanning. 100% offline and privacy-first.",
   "creator": {
     "@type": "Organization",
-    "name": "vikrant-project"
+    "name": "dreamagent-xyz"
   }
 }
 ```
@@ -183,7 +183,7 @@ Pre-compiled production-ready IPAs are built via automated GitHub Actions on App
 
 | Release | Package | Architecture | Direct Download |
 | :--- | :--- | :--- | :--- |
-| **v1.0.0 (Latest)** | `StorageDetective.ipa` | `arm64` (iOS 17.0+) | [**Download v1.0.0 IPA**](https://github.com/vikrant-project/Storage-Detective/releases/download/v1.0.0/StorageDetective.ipa) |
+| **v1.0.0 (Latest)** | `StorageDetective.ipa` | `arm64` (iOS 17.0+) | [**Download v1.0.0 IPA**](https://github.com/dreamagent-xyz/Storage-Detective/releases/download/v1.0.0/StorageDetective.ipa) |
 
 ### Installation Options:
 - **AltStore / AltServer**: Sideload directly onto physical iPhone/iPad.
@@ -203,7 +203,7 @@ Pre-compiled production-ready IPAs are built via automated GitHub Actions on App
 ### Quick Build:
 ```bash
 # Clone the repository
-git clone https://github.com/vikrant-project/Storage-Detective.git
+git clone https://github.com/dreamagent-xyz/Storage-Detective.git
 cd Storage-Detective
 
 # Open in Xcode
@@ -277,4 +277,4 @@ The score starts at 100 and applies transparent deductions for duplicate media v
 
 Storage Detective is released under the **[MIT License](LICENSE)**.
 
-Copyright (c) 2026 vikrant-project.
+Copyright (c) 2026 dreamagent-xyz.
